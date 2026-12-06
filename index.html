@@ -1,197 +1,157 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Igreja AD Tabuleiro</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f2f2f2;
-            color: #333;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh; /* Garante que o body tenha no mínimo 100% da altura da viewport */
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background-color: #222;
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 36px;
-        }
-
-        p {
-            font-size: 18px;
-            line-height: 1.6;
-            margin: 20px 0;
-            color: #555;
-            text-align: center; /* Centraliza o texto no meio da página */
-        }
-
-        .pastor {
-            font-size: 20px;
-            margin: 10px 0;
-            color: #777;
-        }
-
-        main {
-            flex-grow: 1; /* O main cresce para preencher o espaço disponível */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 10px;
-        }
-
-        .button-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            padding: 15px 30px;
-            margin: 10px;
-            text-align: center;
-            text-decoration: none;
-            font-size: 18px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, transform 0.3s ease; /* Animação suave */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transform: scale(1); /* Define o estado inicial */
-        }
-
-        .button img {
-            margin-right: 10px;
-            max-height: 24px;
-            max-width: 24px;
-        }
-
-        /* Efeito hover para aumentar o botão */
-        .button:hover {
-            background-color: #444;
-            transform: scale(1.1); /* Aumenta o botão em 10% */
-        }
-
-        /* Estilos individuais para ícones */
-        .youtube img {
-            max-width: 30px;  /* Ajusta o ícone do YouTube mais largo */
-            height: auto;
-        }
-
-        .location img {
-            max-width: 20px;  /* Ajusta o ícone de localização mais estreito */
-            height: auto;
-        }
-
-        /* Estilos dos botões */
-        .youtube {
-            background-color: #FF0000; /* Vermelho do YouTube */
-        }
-
-        .instagram {
-            background-color: white; /* Branco para realçar o ícone do Instagram */
-            color: #C13584; /* Cor rosa do Instagram para o texto */
-            border: 2px solid #C13584; /* Bordas para manter o estilo do Instagram */
-        }
-
-        .facebook {
-            background-color: #3b5998; /* Azul do Facebook */
-        }
-
-        .location {
-            background-color: #34A853; /* Verde do Google Maps */
-        }
-
-        .whatsapp {
-            background-color: #25D366; /* Verde do WhatsApp */
-        }
-
-        footer {
-            background-color: #222;
-            color: white;
-            text-align: center;
-            padding: 15px 0;
-            font-size: 14px;
-            width: 100%; /* Ocupa 100% da largura da tela */
-            margin-top: auto; /* Garante que o rodapé fique sempre no final da página */
-        }
-
-        /* Estilos para dispositivos móveis */
-        @media (max-width: 768px) {
-            main {
-                padding: 10px;
-            }
-
-            .button {
-                width: 100%; /* Faz os botões ocuparem 100% da largura da tela em dispositivos móveis */
-                max-width: 400px; /* Limita a largura dos botões */
-            }
-
-            footer {
-                font-size: 12px; /* Diminui o tamanho da fonte no rodapé em telas menores */
-            }
-        }
-
-        /* Permitir rolagem se o conteúdo for maior que a tela */
-        html, body {
-            overflow-x: hidden; /* Evitar rolagem horizontal */
-            overflow-y: auto; /* Ativar rolagem vertical se necessário */
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087443">
+<title>Oferta | AD Tabuleiro</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;padding:20px;
+    display:grid;place-items:center;
+    font-family:Arial,sans-serif;
+    background:#f1f5f3;color:#183328
+  }
+  main{
+    width:100%;max-width:400px;background:white;
+    padding:28px 22px;border-radius:22px;
+    text-align:center;box-shadow:0 10px 35px #00000012
+  }
+  h2{margin:0 0 6px;font-size:20px}
+  .sub{color:#64756c;font-size:14px;line-height:1.5;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .bank-btn{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 10px;border:1px solid #e2e8e4;
+    border-radius:12px;background:white;
+    font-size:13px;font-weight:600;color:#183328;
+    cursor:pointer;text-align:left;
+    transition:background .15s
+  }
+  .bank-btn:hover{background:#f5f9f6}
+  .bank-btn .icon{font-size:20px;line-height:1}
+  .fallback{
+    margin-top:10px;padding:14px;
+    background:#f7faf8;border-radius:12px;
+    font-size:13px;color:#4a5d52;
+    line-height:1.5
+  }
+  .fallback button{
+    margin-top:10px;width:100%;padding:14px;
+    border:0;border-radius:10px;
+    background:#087443;color:white;
+    font-size:15px;font-weight:bold;cursor:pointer
+  }
+  #toast{
+    position:fixed;bottom:20px;left:50%;
+    transform:translate(-50%,20px);
+    background:#183328;color:white;
+    padding:13px 20px;border-radius:12px;
+    opacity:0;transition:.25s;
+    width:max-content;max-width:90%;
+    text-align:center;pointer-events:none;font-size:14px
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .pix-box{
+    margin-top:12px;font-size:10px;color:#8a9a90;
+    word-break:break-all;line-height:1.4;
+    max-height:60px;overflow:auto;
+    background:#fafcfb;padding:8px;border-radius:8px
+  }
+</style>
 </head>
 <body>
-
-<header>
-    <h1>Igreja Assembleia de Deus - Tabuleiro do Martins</h1>
-    <p class="pastor">Pastor Local: Luciano de Aquino</p>
-</header>
-
 <main>
-    <p>Que a Paz do Senhor Jesus esteja com todos. Bem-vindos à nossa família! Curtam, comentem, compartilhem e sigam nossas redes sociais. Venham nos visitar!</p>
+  <h2>🙏 Oferta AD Tabuleiro</h2>
+  <p class="sub">Escolha seu banco para ofertar.<br>O código Pix será copiado automaticamente.</p>
 
-    <div class="button-container">
-        <a href="https://www.youtube.com/@adtabuleirooficial" class="button youtube" target="_blank">
-            <img src="assets/youtube_icon.png" alt="YouTube"> YouTube
-        </a>
-        <a href="https://www.instagram.com/adtabuleirooficial/" class="button instagram" target="_blank">
-            <img src="assets/instagram_icon.png" alt="Instagram"> Instagram
-        </a>
-        <a href="https://www.facebook.com/adtabuleirooficial/?locale=pt_BR" class="button facebook" target="_blank">
-            <img src="assets/facebook_icon.png" alt="Facebook"> Facebook
-        </a>
-        <a href="https://maps.app.goo.gl/ZwtzL5NtwjXRzVpu6" class="button location" target="_blank">
-            <img src="assets/googlemaps_icon.png" alt="Localização"> Localização
-        </a>
-        <a href="https://chat.whatsapp.com/Euj2eJisKct56UdUEM9eBf" class="button whatsapp" target="_blank">
-            <img src="assets/whatsapp_icon.png" alt="WhatsApp"> WhatsApp
-        </a>
-    </div>
+  <div class="grid" id="banks"></div>
+
+  <div class="fallback">
+    <div>💡 O código Pix já está copiado. Abra o app do seu banco e cole na opção <strong>Pix Copia e Cola</strong>.</div>
+    <button onclick="copiarPix()">📋 Copiar código Pix novamente</button>
+    <div class="pix-box" id="pixPreview"></div>
+  </div>
 </main>
 
-<footer>
-    <p>&copy; 2024 Igreja Assembleia de Deus - Tabuleiro do Martins em Maceió no estado de Alagoas. Todos os direitos reservados.</p>
-</footer>
+<div id="toast"></div>
 
+<script>
+const PIX = "00020101021126360014br.gov.bcb.pix0114121574670001295204000053039865802BR5924IGREJA EVANGELICA ASSEMB6006MACEIO62210517OFERTAADTABULEIRO6304BAAF";
+
+// Apenas Nubank tem um esquema de URL público que ABRE o app (mas não a tela de Pix).
+const BANCOS = [
+  { nome: "Nubank",       icone: "💜", deep: "nubank://" },
+  { nome: "Banco do Brasil", icone: "💛", deep: null },
+  { nome: "Caixa",        icone: "🔵", deep: null },
+  { nome: "Bradesco",     icone: "🔴", deep: null },
+  { nome: "Santander",    icone: "🔴", deep: null },
+  { nome: "Itaú",         icone: "🟠", deep: null },
+  { nome: "Inter",        icone: "🟠", deep: null },
+  { nome: "Mercado Pago", icone: "🔵", deep: null },
+  { nome: "PicPay",       icone: "🟢", deep: null },
+  { nome: "C6 Bank",      icone: "⚫", deep: null },
+  { nome: "PagBank",      icone: "🟢", deep: null },
+  { nome: "Neon",         icone: "🔵", deep: null }
+];
+
+function aviso(texto){
+  const t = document.getElementById("toast");
+  t.textContent = texto;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3000);
+}
+
+async function copiarPix(){
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(PIX);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = PIX; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+    }
+    aviso("Código Pix copiado!");
+    return true;
+  } catch (e) {
+    aviso("Não foi possível copiar. Selecione o código abaixo.");
+    return false;
+  }
+}
+
+function renderBancos(){
+  const container = document.getElementById("banks");
+  BANCOS.forEach(b => {
+    const btn = document.createElement("button");
+    btn.className = "bank-btn";
+    btn.innerHTML = `<span class="icon">${b.icone}</span><span>${b.nome}</span>`;
+    btn.onclick = () => selecionarBanco(b);
+    container.appendChild(btn);
+  });
+}
+
+async function selecionarBanco(banco){
+  await copiarPix(); // Garantia: o Pix SEMPRE é copiado.
+
+  if (banco.deep) {
+    aviso(`Tentando abrir ${banco.nome}...`);
+    window.location.href = banco.deep;
+    setTimeout(() => {
+      if (!document.hidden) {
+        aviso("Se o app não abriu, use o Pix copiado no Copia e Cola.");
+      }
+    }, 1500);
+  } else {
+    aviso(`Pix copiado! Abra o app do ${banco.nome} e cole no Copia e Cola.`);
+  }
+
+  document.getElementById("pixPreview").textContent = PIX;
+}
+
+renderBancos();
+document.getElementById("pixPreview").textContent = PIX;
+</script>
 </body>
 </html>
